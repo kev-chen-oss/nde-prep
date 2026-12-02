@@ -1,6 +1,53 @@
 # Day 1 · Network Devices
 Date: 2026-11-23
 
+## Recall sheet (memorize this)
+
+### 30-second answer (say it out loud, no notes)
+A computer network is a group of nodes that share resources.
+End hosts, like PCs, phones and servers, send and receive data.
+Network devices move or filter that data.
+A switch connects end hosts in the same LAN.
+A router connects different LANs, so it is what takes our traffic out to the Internet.
+A firewall decides which traffic can come in or go out, based on rules.
+A network firewall protects the whole network; a host-based firewall protects one device.
+Using both gives an extra layer of defense.
+
+### Quick recall (cover the right column)
+| Question | Answer |
+|---|---|
+| What does a switch connect? | End hosts in the same LAN |
+| What does a router connect? | Different LANs, including out to the Internet |
+| Which usually has more ports? | A switch |
+| Client vs server? | A client requests a service; a server provides it |
+| Can one device be both a client and a server? | Yes, it depends on the situation |
+| Is a PC an end host or a network device? | An end host |
+| Is a switch an end host or a network device? | A network device |
+| Network firewall vs host-based firewall? | Hardware that protects the whole network vs software that protects one host |
+| What is an NGFW? | A firewall with more advanced filtering |
+| Why use both kinds of firewall? | An extra layer of defense |
+
+### Memory hooks
+- Switch = inside one LAN (same room). Router = between LANs (between buildings, out to the Internet).
+- Firewall = a security guard with a rule list.
+- Client asks, server answers.
+
+### Draw from memory
+```
+PC  ─┐
+PC  ─┼── Switch ──── Router ──── Firewall ──── Internet
+Srv ─┘  (one LAN)  (joins LANs) (filters traffic)
+```
+(A firewall can also sit in other places, e.g. inside the network.)
+
+Done when: I can say the 30-second answer and answer every quick-recall question without looking.
+
+
+
+
+
+
+
 ## Key ideas (in my own words)
 - The same device can be a client in one situation and a server in another.
 - A switch connects end hosts within the same LAN. It cannot connect different LANs by itself.
@@ -27,3 +74,5 @@ Date: 2026-11-23
 
 ## Questions
 - What is an "end host"? → A device at the edge of the network that sends or receives data (PC, phone, server). Switches and routers are not end hosts; they only pass data along.
+
+
