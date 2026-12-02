@@ -1,6 +1,57 @@
 # Day 2 · Interfaces and Cables
 Date: 2026-11-30
 
+## Recall sheet (memorize this)
+
+### 30-second answer (say it out loud, no notes)
+Ethernet is defined by IEEE 802.3.
+In a name like 1000BASE-T, the number is the speed in Mbps, BASE means baseband, and T means twisted pair.
+A UTP cable can be up to 100 meters long.
+At 10 and 100 Mbps, only two pairs are used: pins 1 and 2, and pins 3 and 6. Gigabit uses all four pairs, in both directions.
+PCs, routers and firewalls send on pins 1 and 2; switches send on pins 3 and 6.
+So between different groups we use a straight-through cable, and within the same group we use a crossover cable, unless Auto MDI-X adjusts the pins automatically.
+For longer distances we use fiber with SFP modules. Multimode is cheaper but shorter; single-mode goes the farthest, but its SFPs cost more.
+Fiber is also not affected by EMI and does not leak a signal.
+
+### Quick recall (cover the right column)
+| Question | Answer |
+|---|---|
+| What does 1000BASE-T mean? | 1000 Mbps, baseband, twisted pair |
+| Max length of a UTP cable? | 100 meters |
+| Which pins are used at 10/100 Mbps? | 1, 2 and 3, 6 |
+| How many pairs at 1 Gbps? | All 4, and each pair sends and receives |
+| Who sends on pins 1, 2 (MDI)? | PCs, routers, firewalls |
+| Who sends on pins 3, 6 (MDI-X)? | Switches |
+| PC to switch: which cable? | Straight-through |
+| Switch to switch, router to router, PC to router? | Crossover |
+| What does Auto MDI-X do? | Detects which pins the neighbor sends on and adjusts, so either cable works |
+| What is an SFP? | A pluggable module that lets a switch or router port use fiber |
+| Single-mode vs multimode? | Narrow core, laser, longest distance, pricier SFPs vs wider core, many angles, shorter, cheaper |
+| Why choose fiber over UTP? | Longer distance, no EMI, does not leak a signal |
+| Full-duplex vs half-duplex? | Both sides send at the same time vs only one at a time (old hubs) |
+
+### Memory hooks
+- Same group → Swap (crossover). Different group → Direct (straight-through).
+- PC, router, firewall are one team; the switch is the odd one out.
+- Single-mode = one laser beam, straight down a thin core, goes far. Multimode = light bouncing at many angles, fades sooner.
+
+### Draw from memory
+```
+Straight-through (different groups)
+PC     TX 1,2 ─────────► 1,2 RX   Switch
+       RX 3,6 ◄───────── 3,6 TX
+
+Crossover (same group)
+PC-A   TX 1,2 ─────────► 3,6 RX   PC-B
+       RX 3,6 ◄───────── 1,2 TX
+```
+
+Done when: I can say the 30-second answer, draw both cable diagrams, and answer every quick-recall question without looking.
+
+
+
+
+
 ## Key ideas (in my own words)
 - Ethernet standards are defined by IEEE 802.3. In a name like 10BASE-T, "10" is the speed in Mbps, "BASE" means baseband signaling, and "T" means twisted pair. A UTP cable can be up to 100 meters long.
 - At 10 and 100 Mbps, a UTP cable uses only 2 pairs: pins 1, 2 and pins 3, 6. At 1000 Mbps, it uses all 4 pairs, and each pair can send and receive.
